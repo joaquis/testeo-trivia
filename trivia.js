@@ -1,22 +1,22 @@
 // =====================================
-// CONFIGURACIÓN DE PROYECTOS DE CHARLY
+// CONFIGURACIÓN DE PROYECTOS DE CHARLY (Con MBID oficiales de MusicBrainz)
 // =====================================
 
 const PROYECTOS = [
     { 
-        consulta: '"Charly García"', 
+        mbid: "dd833532-271c-463c-8f34-7b1f0793b219", // Charly García
         etapa: "CARRERA SOLISTA" 
     },
     { 
-        consulta: '"Sui Generis"', 
+        mbid: "08d28f53-4244-429a-9456-1b7c3556d231", // Sui Generis
         etapa: "SUI GENERIS" 
     },
     { 
-        consulta: '"Serú Girán"', 
+        mbid: "e5316883-5361-4f43-a27a-8070f529f699", // Serú Girán
         etapa: "SERÚ GIRÁN" 
     },
     { 
-        consulta: '"La Máquina de Hacer Pájaros"', 
+        mbid: "0b923139-61c6-48d8-8f96-7877d06b5079", // La Máquina de Hacer Pájaros
         etapa: "LA MÁQUINA DE HACER PÁJAROS" 
     }
 ];
@@ -37,7 +37,7 @@ const btnSiguiente = document.querySelector("#btn-siguiente");
 const btnReiniciar = document.querySelector("#btn-reiniciar");
 
 // =====================================
-// 1. CONSUMO DE LA API (MusicBrainz Search + Cover Art Archive)
+// 1. CONSUMO DE LA API (MusicBrainz Browse + Cover Art Archive)
 // =====================================
 
 const esperar = (ms) => new Promise(resolve => setTimeout(resolve, ms));
@@ -47,8 +47,8 @@ async function cargarDatosDesdeAPI() {
         bancoDiscosAPI = [];
 
         for (const proyecto of PROYECTOS) {
-            const query = encodeURIComponent(`artist:${proyecto.consulta} AND primarytype:Album AND status:Official`);
-            const url = `https://musicbrainz.org/ws/2/release-group/?query=${query}&fmt=json&limit=20`;
+            // Usamos el endpoint browse por artist MBID (más preciso y menos propenso a bloqueos)
+            const url = `https://musicbrainz.org/ws/2/release-group?artist=${proyecto.mbid}&type=album&fmt=json&limit=50`;
             
             const respuesta = await fetch(url, {
                 headers: { "Accept": "application/json" }
@@ -57,23 +57,24 @@ async function cargarDatosDesdeAPI() {
             if (!respuesta.ok) throw new Error(`Error HTTP: ${respuesta.status}`);
             const datos = await respuesta.json();
 
-            const discosProyecto = datos["release-groups"]
+            const discosProyecto = (datos["release-groups"] || [])
                 .filter(disco => {
                     const tieneFecha = disco["first-release-date"] && disco["first-release-date"].length >= 4;
+                    // Filtramos solo discos de estudio (sin secondary-types como Live, Compilation, Remix)
                     const esEstudio = !disco["secondary-types"] || disco["secondary-types"].length === 0;
                     return tieneFecha && esEstudio;
                 })
                 .map(disco => ({
                     id: disco.id,
                     album: disco.title,
-                    anio: parseInt(disco["first-release-date"].substring(0, 4)),
+                    anio: parseInt(disco["first-release-date"].substring(0, 4), 10),
                     etapa: proyecto.etapa,
                     portada: `https://coverartarchive.org/release-group/${disco.id}/front-500`
                 }));
 
             bancoDiscosAPI.push(...discosProyecto);
 
-            // Pausa de 1.1s para respetar el límite de peticiones de MusicBrainz
+            // Pausa obligatoria para cumplir el rate-limit de MusicBrainz (1 req/seg)
             await esperar(1100);
         }
 
@@ -83,7 +84,7 @@ async function cargarDatosDesdeAPI() {
         );
 
         if (bancoDiscosAPI.length < 4) {
-            throw new Error("Pocos discos recuperados");
+            throw new Error("No se recuperaron suficientes discos.");
         }
 
         pantallaCargando.style.display = "none";
@@ -94,7 +95,7 @@ async function cargarDatosDesdeAPI() {
         pantallaCargando.innerHTML = `
             <p class="etiqueta">ERROR DE CONEXIÓN</p>
             <h2>NO SE PUDO CARGAR LA API</h2>
-            <p class="trivia-texto mx-auto">Hubo un problema al consultar MusicBrainz. Intentá recargar la página en unos segundos.</p>
+            <p class="trivia-texto mx-auto">MusicBrainz rechazó la consulta o tardó demasiado. Intentá recargar la página en unos segundos.</p>
         `;
     }
 }
@@ -104,8 +105,8 @@ async function cargarDatosDesdeAPI() {
 // =====================================
 
 function generarPreguntas(cantidad = 10) {
-    const mezclados = [...bancoDiscosAPI].sort(() => Math.random() - 0.5);
-    const seleccion = mezclados.slice(0, cantidad);
+    const mezclados = mezclarArray([...bancoDiscosAPI]);
+    const seleccion = mezclados.slice(0, Math.min(cantidad, mezclados.length));
 
     const todosLosAlbumes = [...new Set(bancoDiscosAPI.map(d => d.album))];
     const todasLasEtapas = ["CARRERA SOLISTA", "SUI GENERIS", "SERÚ GIRÁN", "LA MÁQUINA DE HACER PÁJAROS"];
@@ -149,27 +150,33 @@ function generarPreguntas(cantidad = 10) {
 }
 
 function obtenerDistractores(lista, correcto, cantidad) {
-    return lista
-        .filter(opcion => opcion !== correcto)
-        .sort(() => Math.random() - 0.5)
-        .slice(0, cantidad);
+    return mezclarArray(lista.filter(opcion => opcion !== correcto)).slice(0, cantidad);
 }
 
 function generarAniosFalsos(anioReal) {
     const offsets = [-3, -2, -1, 1, 2, 3, 4];
     const falsos = new Set();
-    while (falsos.size < 3) {
+    let intentos = 0;
+
+    while (falsos.size < 3 && intentos < 50) {
+        intentos++;
         const randomOffset = offsets[Math.floor(Math.random() * offsets.length)];
         const candidato = anioReal + randomOffset;
-        if (candidato >= 1972 && candidato <= 2024 && candidato !== anioReal) {
+        if (candidato >= 1972 && candidato <= 2026 && candidato !== anioReal) {
             falsos.add(String(candidato));
         }
     }
     return [...falsos];
 }
 
+// Algoritmo Fisher-Yates (mucho más aleatorio que .sort(() => Math.random() - 0.5))
 function mezclarArray(arr) {
-    return arr.sort(() => Math.random() - 0.5);
+    const copia = [...arr];
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
 }
 
 // =====================================
@@ -190,6 +197,7 @@ function iniciarJuego() {
 
 function mostrarPregunta() {
     const actual = preguntasJuego[indiceActual];
+    const indiceDeEstaPregunta = indiceActual; // Guardamos el índice local para evitar bugs asíncronos
 
     document.querySelector("#pregunta-numero").textContent = `PREGUNTA ${indiceActual + 1} / ${preguntasJuego.length}`;
     document.querySelector("#puntaje-actual").textContent = `PUNTAJE: ${puntaje}`;
@@ -200,27 +208,35 @@ function mostrarPregunta() {
     feedback.textContent = "";
     btnSiguiente.style.display = "none";
 
-    // Manejo de portada opcional + fallback si un disco no tiene tapa en el archivo
+    // Manejo de portada opcional + fallback seguro
     const gridContenido = document.querySelector(".trivia-contenido-grid");
     const contenedorImg = document.querySelector("#trivia-imagen-contenedor");
     const imgElemento = document.querySelector("#trivia-imagen");
 
-    if (actual.imagen) {
-        imgElemento.src = actual.imagen;
-        contenedorImg.style.display = "block";
-        gridContenido.classList.remove("sin-imagen");
+    // Limpiamos handlers anteriores antes de asignar src
+    imgElemento.onerror = null;
 
+    if (actual.imagen) {
         imgElemento.onerror = () => {
+            // Solo actuamos si el usuario sigue en la misma pregunta
+            if (indiceActual !== indiceDeEstaPregunta) return;
+
             contenedorImg.style.display = "none";
-            gridContenido.classList.add("sin-imagen");
+            if (gridContenido) gridContenido.classList.add("sin-imagen");
+
             if (actual.pregunta.includes("esta portada")) {
                 document.querySelector("#pregunta-texto").textContent = 
                     `¿Cuál de estos discos pertenece a la etapa ${actual.etapa}?`;
             }
         };
+
+        imgElemento.src = actual.imagen;
+        contenedorImg.style.display = "block";
+        if (gridContenido) gridContenido.classList.remove("sin-imagen");
     } else {
+        imgElemento.removeAttribute("src");
         contenedorImg.style.display = "none";
-        gridContenido.classList.add("sin-imagen");
+        if (gridContenido) gridContenido.classList.add("sin-imagen");
     }
 
     // Renderizar botones de opciones
@@ -273,7 +289,7 @@ function mostrarResultados() {
     document.querySelector("#puntaje-final").textContent = puntaje;
 
     const mensaje = document.querySelector("#resultado-mensaje");
-    if (puntaje === 10) {
+    if (puntaje === preguntasJuego.length) {
         mensaje.textContent = "Impecable. Conocés cada etapa de Charly de memoria, de Sui Generis a Say No More.";
     } else if (puntaje >= 7) {
         mensaje.textContent = "Gran puntaje. Tenés muy clara la historia y discografía de Charly García.";
@@ -284,18 +300,20 @@ function mostrarResultados() {
     }
 }
 
-// Eventos
-btnComenzar.addEventListener("click", iniciarJuego);
-btnReiniciar.addEventListener("click", iniciarJuego);
+// Eventos (validamos que existan en el DOM antes de asociarlos)
+if (btnComenzar) btnComenzar.addEventListener("click", iniciarJuego);
+if (btnReiniciar) btnReiniciar.addEventListener("click", iniciarJuego);
 
-btnSiguiente.addEventListener("click", () => {
-    indiceActual++;
-    if (indiceActual < preguntasJuego.length) {
-        mostrarPregunta();
-    } else {
-        mostrarResultados();
-    }
-});
+if (btnSiguiente) {
+    btnSiguiente.addEventListener("click", () => {
+        indiceActual++;
+        if (indiceActual < preguntasJuego.length) {
+            mostrarPregunta();
+        } else {
+            mostrarResultados();
+        }
+    });
+}
 
 // Inicialización al cargar la página
-cargarDatosDesdeAPI();
+document.addEventListener("DOMContentLoaded", cargarDatosDesdeAPI);
