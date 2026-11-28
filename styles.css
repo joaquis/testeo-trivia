@@ -1,1419 +1,306 @@
-
-/* CONFIGURACIÓN GENERAL */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background-color: #111111;
-    color: #f0eee8;
-    font-family: 'DM Sans', sans-serif;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-:root {
-    --negro: #111111;
-    --gris: #1c1c1c;
-    --crema: #f0eee8;
-    --rojo: #e63832;
-}
-
-
-/* NAVEGACIÓN */
-
-header {
-    background-color: var(--negro);
-    border-bottom: 1px solid #333333;
-    position: relative;
-    z-index: 10;
-}
-
-.navbar {
-    min-height: 85px;
-    padding: 15px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-}
-
-.logo {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 27px;
-    letter-spacing: -2px;
-}
-
-.logo span {
-    color: var(--rojo);
-}
-
-.menu {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.menu a,
-.menu-extra a {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    transition: color 0.3s;
-}
-
-.menu a:hover,
-.menu-extra a:hover {
-    color: var(--rojo);
-}
-
-.menu-extra {
-    border: 1px solid var(--crema);
-    padding: 10px 16px;
-    transition: background-color 0.3s;
-}
-
-.menu-extra:hover {
-    background-color: var(--rojo);
-    border-color: var(--rojo);
-}
-
-
-/* PORTADA */
-
-.portada {
-    min-height: 620px;
-    padding: 100px 10%;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    background:
-        radial-gradient(ellipse at 85% 50%, #49201f 0%, transparent 40%),
-        linear-gradient(110deg, #111111 55%, #201515 100%);
-}
-
-.portada-contenido {
-    position: relative;
-    z-index: 2;
-}
-
-.etiqueta {
-    color: var(--rojo);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
-}
-
-.portada h1 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(75px, 12vw, 155px);
-    line-height: 0.85;
-    letter-spacing: -9px;
-    margin-bottom: 35px;
-}
-
-.portada h1 span {
-    color: var(--rojo);
-}
-
-.subtitulo {
-    font-size: 17px;
-    color: #c3c0b9;
-    max-width: 420px;
-    line-height: 1.7;
-    margin-bottom: 35px;
-}
-
-.boton-principal {
-    display: inline-block;
-    background-color: var(--rojo);
-    padding: 16px 25px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    transition: 0.3s;
-}
-
-.boton-principal:hover {
-    background-color: var(--crema);
-    color: var(--negro);
-}
-
-.portada-numero {
-    position: absolute;
-    bottom: 45px;
-    right: 10%;
-    text-align: right;
-    z-index: 2;
-}
-
-.portada-numero span {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 65px;
-    color: var(--rojo);
-}
-
-.portada-numero p {
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #b5b0a8;
-}
-
-.portada-decoracion {
-    position: absolute;
-    right: 7%;
-    top: 50%;
-    transform: translateY(-55%) rotate(-12deg);
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(300px, 40vw, 540px);
-    color: rgba(255, 255, 255, 0.025);
-    line-height: 1;
-}
-
-
-/* PRESENTACIÓN */
-
-.presentacion {
-    padding: 110px 10%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-    background-color: var(--crema);
-    color: var(--negro);
-}
-
-.presentacion .etiqueta {
-    color: var(--rojo);
-}
-
-.presentacion h2,
-.seccion-encabezado h2 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(38px, 5vw, 65px);
-    line-height: 1;
-    letter-spacing: -3px;
-}
-
-.presentacion-texto p {
-    font-size: 16px;
-    line-height: 1.9;
-    color: #484848;
-    margin-bottom: 20px;
-}
-
-
-/* RECORRIDO */
-
-.recorrido {
-    padding: 110px 10%;
-}
-
-.seccion-encabezado {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 40px;
-    margin-bottom: 55px;
-}
-
-.seccion-encabezado h2 {
-    font-size: clamp(40px, 5vw, 65px);
-}
-
-.encabezado-descripcion {
-    max-width: 300px;
-    color: #aaa69f;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-
-/* TARJETAS */
-
-.tarjetas {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-
-.tarjeta {
-    min-height: 330px;
-    padding: 25px 30px;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background-color: var(--gris);
-    border: 1px solid #333333;
-    transition: transform 0.3s, border-color 0.3s;
-}
-
-.tarjeta:hover {
-    transform: translateY(-7px);
-    border-color: var(--rojo);
-}
-
-.tarjeta-numero {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--rojo);
-}
-
-.tarjeta-info h3 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(32px, 4vw, 49px);
-    line-height: 1;
-    letter-spacing: -2px;
-    margin-bottom: 15px;
-}
-
-.tarjeta-info p {
-    color: #aaa69f;
-    font-size: 13px;
-    max-width: 270px;
-    line-height: 1.6;
-}
-
-.tarjeta-flecha {
-    position: absolute;
-    right: 30px;
-    bottom: 28px;
-    font-size: 30px;
-    color: var(--rojo);
-    transition: transform 0.3s;
-}
-
-.tarjeta:hover .tarjeta-flecha {
-    transform: translate(5px, -5px);
-}
-
-
-/* DETALLES DE COLOR DE LAS TARJETAS */
-
-.tarjeta-01 {
-    background: linear-gradient(135deg, #292929, #181818);
-}
-
-.tarjeta-02 {
-    background: linear-gradient(135deg, #49201f, #1c1717);
-}
-
-.tarjeta-03 {
-    background: linear-gradient(135deg, #252e37, #17191d);
-}
-
-.tarjeta-04 {
-    background: linear-gradient(135deg, #38251d, #1c1917);
-}
-
-.tarjeta-05 {
-    background: linear-gradient(135deg, #472020, #201616);
-}
-
-.tarjeta-06 {
-    background: linear-gradient(135deg, #34312a, #191919);
-}
-
-
-/* FRASE FINAL */
-
-.frase-final {
-    padding: 110px 10%;
-    text-align: center;
-    background-color: var(--rojo);
-}
-
-.frase-final .etiqueta {
-    color: #171717;
-}
-
-.frase-final h2 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(40px, 8vw, 95px);
-    line-height: 1;
-    letter-spacing: -4px;
-    margin-bottom: 30px;
-}
-
-.frase-final h2 span {
-    color: #171717;
-}
-
-.frase-aclaracion {
-    font-size: 14px;
-    color: #f0d9d5;
-}
-
-
-/* FOOTER */
-
-footer {
-    padding: 45px 10%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 25px;
-    background-color: #090909;
-}
-
-footer p {
-    color: #888888;
-    font-size: 12px;
-    margin: 0;
-}
-
-.footer-links {
-    display: flex;
-    gap: 25px;
-}
-
-.footer-links a {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.footer-links a:hover {
-    color: var(--rojo);
-}
-
-.copyright {
-    width: 100%;
-    padding-top: 20px;
-    border-top: 1px solid #333333;
-    letter-spacing: 2px;
-}
-
-
-/* DISEÑO RESPONSIVE - TABLETS */
-
-@media (max-width: 950px) {
-
-    .navbar {
-        flex-wrap: wrap;
+// =====================================
+// CONFIGURACIÓN DE PROYECTOS (IDs reales de MusicBrainz)
+// =====================================
+
+const PROYECTOS = [
+    { 
+        mbid: "dd9836a7-2207-41c8-a056-7726925f7a06", // Charly García
+        etapa: "CARRERA SOLISTA" 
+    },
+    { 
+        mbid: "0c4c2a21-3874-4193-9567-64c806a5c79e", // Sui Generis
+        etapa: "SUI GENERIS" 
+    },
+    { 
+        mbid: "491c482c-5182-4a47-8b53-7745687a577b", // Serú Girán
+        etapa: "SERÚ GIRÁN" 
+    },
+    { 
+        mbid: "07882f9d-e386-4929-8872-8c7b887a7a26", // La Máquina de Hacer Pájaros
+        etapa: "LA MÁQUINA DE HACER PÁJAROS" 
     }
-
-    .menu {
-        order: 3;
-        width: 100%;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .portada {
-        padding: 100px 7%;
-    }
-
-    .presentacion {
-        gap: 40px;
-        padding: 80px 7%;
-    }
-
-    .recorrido {
-        padding: 80px 7%;
-    }
-
-}
-
-
-/* DISEÑO RESPONSIVE - CELULARES */
-
-@media (max-width: 600px) {
-
-    .navbar {
-        padding: 20px 6%;
-    }
-
-    .menu {
-        justify-content: flex-start;
-        gap: 12px 18px;
-    }
-
-    .menu a {
-        font-size: 10px;
-    }
-
-    .menu-extra {
-        padding: 8px 12px;
-    }
-
-    .portada {
-        min-height: 560px;
-        padding: 80px 7%;
-    }
-
-    .portada h1 {
-        font-size: 75px;
-        letter-spacing: -5px;
-    }
-
-    .portada-decoracion {
-        right: -15%;
-        font-size: 350px;
-    }
-
-    .portada-numero {
-        right: 7%;
-        bottom: 25px;
-    }
-
-    .presentacion {
-        grid-template-columns: 1fr;
-        padding: 75px 7%;
-        gap: 30px;
-    }
-
-    .presentacion h2,
-    .seccion-encabezado h2 {
-        font-size: 42px;
-    }
-
-    .recorrido {
-        padding: 75px 7%;
-    }
-
-    .seccion-encabezado {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-    }
-
-    .tarjetas {
-        grid-template-columns: 1fr;
-    }
-
-    .tarjeta {
-        min-height: 290px;
-    }
-
-    .frase-final {
-        padding: 80px 6%;
-    }
-
-    .frase-final h2 {
-        font-size: 43px;
-        letter-spacing: -2px;
-    }
-
-    footer {
-        padding: 40px 7%;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-}
-
-
-/* =====================================
-   PÁGINA DE DISCOGRAFÍA
-===================================== */
-
-
-/* PORTADA */
-
-.discos-portada {
-    min-height: 430px;
-    padding: 100px 10%;
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 90% 50%, #49201f 0%, transparent 40%),
-        linear-gradient(110deg, #111111 55%, #201515 100%);
-}
-
-.discos-portada h1 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(55px, 8vw, 100px);
-    line-height: 0.95;
-    letter-spacing: -5px;
-    margin-bottom: 25px;
-}
-
-.discos-portada h1 span {
-    color: #e63832;
-}
-
-.discos-portada > p:not(.etiqueta) {
-    color: #bdb9b2;
-    font-size: 15px;
-    max-width: 450px;
-    line-height: 1.7;
-}
-
-.discos-portada-numero {
-    position: absolute;
-    right: 10%;
-    bottom: 35px;
-    color: #e63832;
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 24px;
-    opacity: 0.8;
-}
-
-
-/* INTRODUCCIÓN */
-
-.discos-intro {
-    padding: 90px 10%;
-    background-color: #f0eee8;
-    color: #111111;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 70px;
-    align-items: center;
-}
-
-.discos-intro .etiqueta {
-    color: #e63832;
-}
-
-.discos-intro h2 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(38px, 5vw, 60px);
-    line-height: 1;
-    letter-spacing: -3px;
-}
-
-.discos-intro > p {
-    color: #484848;
-    font-size: 15px;
-    line-height: 1.9;
-    margin: 0;
-}
-
-
-/* EXPLORADOR */
-
-.explorador {
-    padding: 90px 10% 50px;
-}
-
-.explorador-titulo {
-    margin-bottom: 40px;
-}
-
-.explorador-titulo h2,
-.galeria-encabezado h2 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(35px, 5vw, 55px);
-    letter-spacing: -2px;
-}
-
-
-/* BUSCADOR */
-
-.buscador-contenedor {
-    max-width: 600px;
-    margin-bottom: 35px;
-}
-
-.buscador-contenedor label,
-.filtros-contenedor > p {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #e63832;
-    margin-bottom: 12px;
-}
-
-.buscador-contenedor input {
-    width: 100%;
-    padding: 17px 20px;
-    background-color: #1c1c1c;
-    color: #f0eee8;
-    border: 1px solid #444444;
-    outline: none;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    transition: border-color 0.3s;
-}
-
-.buscador-contenedor input:focus {
-    border-color: #e63832;
-}
-
-.buscador-contenedor input::placeholder {
-    color: #858585;
-}
-
-
-/* FILTROS */
-
-.filtros {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.filtro {
-    background-color: transparent;
-    border: 1px solid #555555;
-    color: #c5c1ba;
-    padding: 11px 19px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.filtro:hover {
-    border-color: #e63832;
-    color: #ffffff;
-}
-
-.filtro.activo {
-    background-color: #e63832;
-    border-color: #e63832;
-    color: #ffffff;
-}
-
-
-/* GALERÍA */
-
-.galeria-seccion {
-    padding: 50px 10% 110px;
-}
-
-.galeria-encabezado {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 20px;
-    margin-bottom: 35px;
-}
-
-.galeria-encabezado h2 {
-    margin: 0;
-}
-
-#cantidad-discos {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #e63832;
-}
-
-
-/* TARJETAS DE DISCOS */
-
-.galeria-discos {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px 20px;
-}
-
-.disco-card {
-    background-color: #1c1c1c;
-    border: 1px solid #333333;
-    padding: 12px;
-    text-align: left;
-    color: #f0eee8;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    transition: transform 0.3s, border-color 0.3s;
-}
-
-.disco-card:hover {
-    transform: translateY(-7px);
-    border-color: #e63832;
-}
-
-.disco-imagen {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    background-color: #292929;
-    margin-bottom: 18px;
-}
-
-.disco-imagen img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s;
-}
-
-.disco-card:hover .disco-imagen img {
-    transform: scale(1.06);
-}
-
-.disco-etapa {
-    display: block;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #e63832;
-    font-weight: 700;
-    margin-bottom: 9px;
-}
-
-.disco-card h3 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 19px;
-    line-height: 1.2;
-    margin-bottom: 8px;
-}
-
-.disco-card .disco-anio {
-    font-size: 12px;
-    color: #aaa69f;
-    margin: 0;
-}
-
-
-/* MENSAJE SIN RESULTADOS */
-
-.sin-resultados {
-    display: none;
-    padding: 65px 20px;
-    text-align: center;
-    background-color: #1c1c1c;
-    border: 1px solid #333333;
-}
-
-.sin-resultados h3 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 25px;
-    margin-bottom: 15px;
-}
-
-.sin-resultados p {
-    color: #aaa69f;
-    font-size: 14px;
-}
-
-
-/* MODAL DE BOOTSTRAP */
-
-.modal-content {
-    background-color: #1c1c1c;
-    color: #f0eee8;
-    border: 1px solid #444444;
-    border-radius: 0;
-    position: relative;
-}
-
-.modal-body {
-    padding: 35px;
-}
-
-.btn-cerrar {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    z-index: 5;
-    border: none;
-    background: none;
-    color: #f0eee8;
-    font-size: 35px;
-    cursor: pointer;
-    line-height: 1;
-}
-
-.btn-cerrar:hover {
-    color: #e63832;
-}
-
-.modal-body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-    align-items: center;
-}
-
-.modal-imagen img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-}
-
-.modal-informacion {
-    padding: 10px 0;
-}
-
-.modal-informacion .etiqueta {
-    margin-bottom: 15px;
-    font-size: 10px;
-}
-
-.modal-informacion h2 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(25px, 4vw, 38px);
-    line-height: 1.1;
-    margin-bottom: 12px;
-}
-
-.modal-anio {
-    color: #e63832;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
-
-.modal-descripcion {
-    color: #c0bdb6;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.modal-canciones {
-    border-top: 1px solid #444444;
-    margin-top: 20px;
-    padding-top: 20px;
-}
-
-.modal-canciones h3 {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #e63832;
-    font-weight: 700;
-}
-
-.modal-canciones ul {
-    padding-left: 18px;
-    margin-top: 15px;
-}
-
-.modal-canciones li {
-    color: #d0ccc5;
-    font-size: 13px;
-    margin-bottom: 8px;
-}
-
-
-/* FRASE FINAL */
-
-.discos-final {
-    padding: 100px 10%;
-    background-color: #e63832;
-    text-align: center;
-}
-
-.discos-final .etiqueta {
-    color: #171717;
-}
-
-.discos-final h2 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(40px, 7vw, 80px);
-    line-height: 1;
-    letter-spacing: -3px;
-    margin-bottom: 35px;
-}
-
-.discos-final h2 span {
-    color: #171717;
-}
-
-.discos-final a {
-    display: inline-block;
-    border: 1px solid #171717;
-    padding: 13px 23px;
-    font-size: 12px;
-    font-weight: 700;
-    transition: 0.3s;
-}
-
-.discos-final a:hover {
-    background-color: #171717;
-    color: #ffffff;
-}
-
-
-/* RESPONSIVE: TABLETS */
-
-@media (max-width: 900px) {
-
-    .discos-intro {
-        gap: 35px;
-    }
-
-    .galeria-discos {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-
-/* RESPONSIVE: CELULARES */
-
-@media (max-width: 600px) {
-
-    .discos-portada {
-        padding: 80px 7%;
-        min-height: 400px;
-    }
-
-    .discos-portada h1 {
-        font-size: 52px;
-        letter-spacing: -3px;
-    }
-
-    .discos-portada-numero {
-        font-size: 18px;
-        right: 7%;
-    }
-
-    .discos-intro {
-        grid-template-columns: 1fr;
-        padding: 70px 7%;
-        gap: 25px;
-    }
-
-    .explorador {
-        padding: 70px 7% 35px;
-    }
-
-    .filtros {
-        gap: 8px;
-    }
-
-    .filtro {
-        padding: 9px 12px;
-        font-size: 11px;
-    }
-
-    .galeria-seccion {
-        padding: 35px 7% 75px;
-    }
-
-    .galeria-encabezado {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .galeria-discos {
-        grid-template-columns: 1fr 1fr;
-        gap: 15px 10px;
-    }
-
-    .disco-card {
-        padding: 8px;
-    }
-
-    .disco-card h3 {
-        font-size: 14px;
-    }
-
-    .disco-etapa {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .modal-body {
-        grid-template-columns: 1fr;
-        padding: 25px;
-        gap: 20px;
-    }
-
-    .modal-imagen {
-        max-width: 220px;
-        margin: 0 auto;
-    }
-
-    .discos-final {
-        padding: 75px 7%;
-    }
-
-    .discos-final h2 {
-        font-size: 42px;
-    }
-
-}
-
-
-
-/* ==========================
-   PÁGINA DE CONTACTO
-========================== */
-
-.contacto-contenedor {
-    width: 85%;
-    max-width: 1100px;
-    margin: 100px auto;
-}
-
-
-/* INTRODUCCIÓN */
-
-.contacto-intro {
-    max-width: 750px;
-    margin-bottom: 70px;
-}
-
-.etiqueta {
-    color: var(--rojo);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
-}
-
-.contacto-intro h1 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(55px, 9vw, 100px);
-    line-height: 1;
-    margin-bottom: 30px;
-}
-
-.contacto-intro h1 span {
-    color: var(--rojo);
-}
-
-.contacto-descripcion {
-    color: #bdbdbd;
-    font-size: 17px;
-    line-height: 1.7;
-    max-width: 600px;
-}
-
-
-/* FORMULARIO */
-
-.contacto-formulario {
-    max-width: 750px;
-    background-color: #1c1c1c;
-    padding: 45px;
-    border-top: 4px solid var(--rojo);
-    margin-bottom: 100px;
-}
-
-.formulario-encabezado {
-    margin-bottom: 40px;
-}
-
-.formulario-encabezado h2 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 25px;
-    margin-bottom: 12px;
-}
-
-.formulario-encabezado p {
-    color: #999;
-    font-size: 14px;
-}
-
-
-/* CAMPOS */
-
-.campo-formulario {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 28px;
-}
-
-.campo-formulario label {
-    color: var(--crema);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.campo-formulario input,
-.campo-formulario select,
-.campo-formulario textarea {
-    width: 100%;
-    background-color: #111;
-    border: 1px solid #444;
-    color: var(--crema);
-    padding: 15px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    outline: none;
-    transition: border-color 0.3s;
-}
-
-.campo-formulario input:focus,
-.campo-formulario select:focus,
-.campo-formulario textarea:focus {
-    border-color: var(--rojo);
-}
-
-.campo-formulario input::placeholder,
-.campo-formulario textarea::placeholder {
-    color: #777;
-}
-
-.campo-formulario select {
-    cursor: pointer;
-}
-
-.campo-formulario select option {
-    background-color: #1c1c1c;
-}
-
-.campo-formulario textarea {
-    resize: vertical;
-    min-height: 150px;
-}
-
-
-/* ERRORES DE VALIDACIÓN */
-
-.error-mensaje {
-    color: var(--rojo);
-    font-size: 12px;
-    margin-top: 8px;
-    min-height: 15px;
-}
-
-.campo-formulario .campo-invalido {
-    border-color: var(--rojo);
-}
-
-
-/* BOTÓN */
-
-.boton-enviar {
-    background-color: var(--rojo);
-    color: #111;
-    border: none;
-    padding: 17px 25px;
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 13px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.boton-enviar span {
-    font-size: 20px;
-    margin-left: 15px;
-}
-
-.boton-enviar:hover {
-    background-color: var(--crema);
-    transform: translateY(-3px);
-}
-
-
-/* MENSAJE DE RESPUESTA */
-
-#respuesta-formulario {
-    margin-top: 25px;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.mensaje-exito {
-    color: #8bd69b;
-    background-color: #183522;
-    padding: 15px;
-    border-left: 3px solid #8bd69b;
-}
-
-.mensaje-error {
-    color: #ff7770;
-}
-
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-
-    .contacto-contenedor {
-        width: 90%;
-        margin: 65px auto;
-    }
-
-    .contacto-intro {
-        margin-bottom: 45px;
-    }
-
-    .contacto-formulario {
-        padding: 25px;
-    }
-
-    .formulario-encabezado h2 {
-        font-size: 20px;
-    }
-
-    .contacto-descripcion {
-        font-size: 15px;
-    }
-
-}
-
-/* =====================================
-   PÁGINA DE TRIVIA
-===================================== */
-
-.trivia-seccion {
-    padding: 90px 10% 110px;
-}
-
-.trivia-caja {
-    max-width: 900px;
-    margin: 0 auto;
-    background-color: var(--gris);
-    border: 1px solid #333333;
-    border-top: 4px solid var(--rojo);
-    padding: 50px;
-}
-
-.trivia-caja h2 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(28px, 4vw, 44px);
-    line-height: 1.05;
-    letter-spacing: -1.5px;
-    margin-bottom: 20px;
-}
-
-.trivia-texto {
-    color: #bdb9b2;
-    font-size: 16px;
-    line-height: 1.7;
-    max-width: 600px;
-    margin-bottom: 30px;
-}
-
-.trivia-progreso {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #333333;
-    padding-bottom: 15px;
-    margin-bottom: 35px;
-}
-
-.trivia-progreso .etiqueta {
-    margin-bottom: 0;
-}
-
-.trivia-contenido-grid {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 40px;
-    align-items: start;
-}
-
-.trivia-contenido-grid.sin-imagen {
-    grid-template-columns: 1fr;
-}
-
-.trivia-portada-box {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border: 1px solid #444444;
-    overflow: hidden;
-    background-color: #111111;
-}
-
-.trivia-portada-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.trivia-opciones {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.opcion-btn {
-    width: 100%;
-    text-align: left;
-    background-color: var(--negro);
-    color: var(--crema);
-    border: 1px solid #444444;
-    padding: 16px 20px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.25s;
-}
-
-.opcion-btn:hover:not(:disabled) {
-    border-color: var(--rojo);
-    transform: translateX(5px);
-}
-
-.opcion-btn:disabled {
-    cursor: default;
-}
-
-.opcion-btn.correcta {
-    background-color: #183522;
-    border-color: #8bd69b;
-    color: #8bd69b;
-}
-
-.opcion-btn.incorrecta {
-    background-color: #3d1818;
-    border-color: var(--rojo);
-    color: #ff8a84;
-}
-
-.trivia-pie {
-    margin-top: 35px;
-    padding-top: 20px;
-    border-top: 1px solid #333333;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    min-height: 70px;
-}
-
-.trivia-feedback {
-    font-size: 14px;
-    font-weight: 600;
-    margin: 0;
-}
-
-.resultado-numero {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(60px, 8vw, 90px);
-    color: var(--rojo);
-    line-height: 1;
-    margin: 25px 0;
-}
-
-@media (max-width: 768px) {
-    .trivia-seccion {
-        padding: 60px 6%;
-    }
-    .trivia-caja {
-        padding: 30px 20px;
-    }
-    .trivia-contenido-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-    .trivia-portada-box {
-        max-width: 200px;
-        margin: 0 auto;
-    }
-    .trivia-pie {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
+];
+
+let bancoDiscosAPI = [];
+let preguntasJuego = [];
+let indiceActual = 0;
+let puntaje = 0;
+
+// Elementos del DOM
+const pantallaCargando = document.querySelector("#trivia-cargando");
+const pantallaInicio = document.querySelector("#trivia-inicio");
+const pantallaJuego = document.querySelector("#trivia-juego");
+const pantallaResultado = document.querySelector("#trivia-resultado");
+
+const btnComenzar = document.querySelector("#btn-comenzar");
+const btnSiguiente = document.querySelector("#btn-siguiente");
+const btnReiniciar = document.querySelector("#btn-reiniciar");
+
+// =====================================
+// 1. CONSUMO DE LA API (MusicBrainz + Cover Art Archive)
+// =====================================
+
+// Función auxiliar para esperar 1.1 segundos y respetar el límite de MusicBrainz
+const esperar = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+async function cargarDatosDesdeAPI() {
+    try {
+        bancoDiscosAPI = [];
+
+        for (const proyecto of PROYECTOS) {
+            // Pedimos los álbumes de estudio (release-groups) de cada banda/etapa
+            const url = `https://musicbrainz.org/ws/2/release-group?artist=${proyecto.mbid}&type=album&fmt=json&limit=25`;
+            
+            const respuesta = await fetch(url, {
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (!respuesta.ok) throw new Error(`Error HTTP: ${respuesta.status}`);
+            const datos = await respuesta.json();
+
+            // Filtramos solo discos oficiales con fecha válida (sin compilados ni en vivo)
+            const discosProyecto = datos["release-groups"]
+                .filter(disco => {
+                    const tieneFecha = disco["first-release-date"] && disco["first-release-date"].length >= 4;
+                    const esEstudio = !disco["secondary-types"] || disco["secondary-types"].length === 0;
+                    return tieneFecha && esEstudio;
+                })
+                .map(disco => ({
+                    id: disco.id,
+                    album: disco.title,
+                    anio: parseInt(disco["first-release-date"].substring(0, 4)),
+                    etapa: proyecto.etapa,
+                    // URL directa de portada desde Cover Art Archive
+                    portada: `https://coverartarchive.org/release-group/${disco.id}/front-500`
+                }));
+
+            bancoDiscosAPI.push(...discosProyecto);
+
+            // Pausa obligatoria de 1.1s para evitar el error 503 de MusicBrainz
+            await esperar(1100);
+        }
+
+        // Eliminamos duplicados por título
+        bancoDiscosAPI = bancoDiscosAPI.filter((item, index, self) =>
+            index === self.findIndex((t) => t.album.toLowerCase() === item.album.toLowerCase())
+        );
+
+        if (bancoDiscosAPI.length < 4) {
+            throw new Error("Pocos discos recuperados");
+        }
+
+        pantallaCargando.style.display = "none";
+        pantallaInicio.style.display = "block";
+
+    } catch (error) {
+        console.error("Error al conectar con MusicBrainz:", error);
+        pantallaCargando.innerHTML = `
+            <p class="etiqueta">ERROR DE CONEXIÓN</p>
+            <h2>NO SE PUDO CARGAR LA API</h2>
+            <p class="trivia-texto mx-auto">Hubo un problema al consultar MusicBrainz. Intentá recargar la página en unos segundos.</p>
+        `;
     }
 }
+
+// =====================================
+// 2. GENERADOR DINÁMICO DE PREGUNTAS
+// =====================================
+
+function generarPreguntas(cantidad = 10) {
+    const mezclados = [...bancoDiscosAPI].sort(() => Math.random() - 0.5);
+    const seleccion = mezclados.slice(0, cantidad);
+
+    const todosLosAlbumes = [...new Set(bancoDiscosAPI.map(d => d.album))];
+    const todasLasEtapas = ["CARRERA SOLISTA", "SUI GENERIS", "SERÚ GIRÁN", "LA MÁQUINA DE HACER PÁJAROS"];
+
+    return seleccion.map((item, idx) => {
+        const tipoPregunta = idx % 3;
+
+        // TIPO 0: ¿A qué proyecto/etapa pertenece este álbum?
+        if (tipoPregunta === 0) {
+            return {
+                etapa: "ETAPAS DE CHARLY",
+                pregunta: `¿A qué proyecto o etapa pertenece el álbum "${item.album}"?`,
+                imagen: null,
+                correcta: item.etapa,
+                opciones: mezclarArray([...todasLasEtapas])
+            };
+        }
+
+        // TIPO 1: ¿En qué año se lanzó este disco?
+        if (tipoPregunta === 1) {
+            const aniosFalsos = generarAniosFalsos(item.anio);
+            return {
+                etapa: item.etapa,
+                pregunta: `¿En qué año fue publicado el disco "${item.album}"?`,
+                imagen: item.portada,
+                correcta: String(item.anio),
+                opciones: mezclarArray([String(item.anio), ...aniosFalsos])
+            };
+        }
+
+        // TIPO 2: Reconocer el álbum por su portada
+        const distractores = obtenerDistractores(todosLosAlbumes, item.album, 3);
+        return {
+            etapa: item.etapa,
+            pregunta: "¿A qué álbum de Charly García corresponde esta portada?",
+            imagen: item.portada,
+            correcta: item.album,
+            opciones: mezclarArray([item.album, ...distractores])
+        };
+    });
+}
+
+function obtenerDistractores(lista, correcto, cantidad) {
+    return lista
+        .filter(opcion => opcion !== correcto)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, cantidad);
+}
+
+function generarAniosFalsos(anioReal) {
+    const offsets = [-3, -2, -1, 1, 2, 3, 4];
+    const falsos = new Set();
+    while (falsos.size < 3) {
+        const randomOffset = offsets[Math.floor(Math.random() * offsets.length)];
+        const candidato = anioReal + randomOffset;
+        if (candidato >= 1972 && candidato <= 2024 && candidato !== anioReal) {
+            falsos.add(String(candidato));
+        }
+    }
+    return [...falsos];
+}
+
+function mezclarArray(arr) {
+    return arr.sort(() => Math.random() - 0.5);
+}
+
+// =====================================
+// 3. LÓGICA DE INTERFAZ Y JUEGO
+// =====================================
+
+function iniciarJuego() {
+    puntaje = 0;
+    indiceActual = 0;
+    preguntasJuego = generarPreguntas(10);
+
+    pantallaInicio.style.display = "none";
+    pantallaResultado.style.display = "none";
+    pantallaJuego.style.display = "block";
+
+    mostrarPregunta();
+}
+
+function mostrarPregunta() {
+    const actual = preguntasJuego[indiceActual];
+
+    document.querySelector("#pregunta-numero").textContent = `PREGUNTA ${indiceActual + 1} / ${preguntasJuego.length}`;
+    document.querySelector("#puntaje-actual").textContent = `PUNTAJE: ${puntaje}`;
+    document.querySelector("#pregunta-etapa").textContent = actual.etapa;
+    document.querySelector("#pregunta-texto").textContent = actual.pregunta;
+
+    const feedback = document.querySelector("#feedback-texto");
+    feedback.textContent = "";
+    btnSiguiente.style.display = "none";
+
+    // Manejo de portada opcional + fallback si un disco puntual no tiene tapa en el archivo
+    const gridContenido = document.querySelector(".trivia-contenido-grid");
+    const contenedorImg = document.querySelector("#trivia-imagen-contenedor");
+    const imgElemento = document.querySelector("#trivia-imagen");
+
+    if (actual.imagen) {
+        imgElemento.src = actual.imagen;
+        contenedorImg.style.display = "block";
+        gridContenido.classList.remove("sin-imagen");
+
+        imgElemento.onerror = () => {
+            contenedorImg.style.display = "none";
+            gridContenido.classList.add("sin-imagen");
+            if (actual.pregunta.includes("esta portada")) {
+                document.querySelector("#pregunta-texto").textContent = 
+                    `¿Cuál de estos discos pertenece a la etapa ${actual.etapa} (${actual.correcta.length} letras)?`;
+            }
+        };
+    } else {
+        contenedorImg.style.display = "none";
+        gridContenido.classList.add("sin-imagen");
+    }
+
+    // Renderizar botones de opciones
+    const contenedorOpciones = document.querySelector("#opciones-contenedor");
+    contenedorOpciones.innerHTML = "";
+
+    actual.opciones.forEach(opcion => {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.classList.add("opcion-btn");
+        boton.textContent = opcion;
+
+        boton.addEventListener("click", () => verificarRespuesta(boton, opcion, actual.correcta));
+        contenedorOpciones.appendChild(boton);
+    });
+}
+
+function verificarRespuesta(botonSeleccionado, elegida, correcta) {
+    const todosLosBotones = document.querySelectorAll(".opcion-btn");
+    const feedback = document.querySelector("#feedback-texto");
+
+    todosLosBotones.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === correcta) {
+            btn.classList.add("correcta");
+        }
+    });
+
+    if (elegida === correcta) {
+        puntaje++;
+        document.querySelector("#puntaje-actual").textContent = `PUNTAJE: ${puntaje}`;
+        feedback.textContent = "¡Correcto!";
+        feedback.style.color = "#8bd69b";
+    } else {
+        botonSeleccionado.classList.add("incorrecta");
+        feedback.textContent = `Incorrecto. La respuesta era: ${correcta}`;
+        feedback.style.color = "#ff7770";
+    }
+
+    btnSiguiente.textContent = indiceActual === preguntasJuego.length - 1
+        ? "VER RESULTADOS ↗"
+        : "SIGUIENTE PREGUNTA →";
+    btnSiguiente.style.display = "inline-block";
+}
+
+function mostrarResultados() {
+    pantallaJuego.style.display = "none";
+    pantallaResultado.style.display = "block";
+
+    document.querySelector("#puntaje-final").textContent = puntaje;
+
+    const mensaje = document.querySelector("#resultado-mensaje");
+    if (puntaje === 10) {
+        mensaje.textContent = "Impecable. Conocés cada etapa de Charly de memoria, de Sui Generis a Say No More.";
+    } else if (puntaje >= 7) {
+        mensaje.textContent = "Gran puntaje. Tenés muy clara la historia y discografía de Charly García.";
+    } else if (puntaje >= 4) {
+        mensaje.textContent = "Buen intento, pero todavía quedan varios discos por repasar en la sección Discografía.";
+    } else {
+        mensaje.textContent = "Te recomendamos darte una vuelta por las secciones de cada banda y volver a intentarlo.";
+    }
+}
+
+// Eventos
+btnComenzar.addEventListener("click", iniciarJuego);
+btnReiniciar.addEventListener("click", iniciarJuego);
+
+btnSiguiente.addEventListener("click", () => {
+    indiceActual++;
+    if (indiceActual < preguntasJuego.length) {
+        mostrarPregunta();
+    } else {
+        mostrarResultados();
+    }
+});
+
+// Inicialización al cargar la página
+cargarDatosDesdeAPI();
